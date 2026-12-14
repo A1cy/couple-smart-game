@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CoupleQuest
 
-## Getting Started
+A trivia game for two people on one phone. You take turns answering, a right answer scores a point, and the first to 10 wins.
 
-First, run the development server:
+**Play it:** [couple-smart-game.vercel.app](https://couple-smart-game.vercel.app)
+
+![CoupleQuest home screen](docs/screenshot.png)
+
+## How it plays
+
+1. Both players type their names.
+2. Each turn shows one question with four answers. The player whose turn it is picks one.
+3. A right answer adds a point. The turn passes either way.
+4. First to 10 points wins, and the win screen throws confetti.
+
+No question repeats until all of them have been asked. There are 35 questions in three groups: couples and relationships (12), general knowledge (11) and quirky facts (12). They live in `src/lib/questions.ts`, so adding your own takes one object each.
+
+## Stack
+
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Framer Motion for the transitions, canvas-confetti for the win screen. No backend and no accounts: the whole game state sits in the page.
+
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Files
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Path | What it holds |
+|---|---|
+| `src/app/page.tsx` | Game state and the turn logic |
+| `src/components/` | Home, player setup, game and win screens |
+| `src/lib/questions.ts` | The question bank |
+| `src/lib/game-types.ts` | Types for questions, players and game state |
